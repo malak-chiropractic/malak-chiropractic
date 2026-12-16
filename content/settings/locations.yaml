@@ -7,7 +7,7 @@ locations:
     state: NSW
     postcode: '2213'
     note: Inside Panania Family Doctors
-    days: Tuesdays
+    days: Tuesdays, 12:00 PM – 5:00 PM
     summary: Jasmine's own clinic, working alongside the GPs at Panania Family Doctors in the Canterbury-Bankstown area.
     details:
       - Free 2-hour parking across the road
@@ -23,7 +23,7 @@ locations:
     state: NSW
     postcode: '2038'
     note: Live Active, a multidisciplinary clinic
-    days: Mondays, with Thursdays added in 2027
+    days: Mondays and Thursdays, 8:00 AM – 5:00 PM
     summary: Jasmine runs the chiropractic service at Live Active in Sydney's inner west, a clinic that also offers physiotherapy, osteopathy and podiatry.
     details:
       - Cash and cards accepted

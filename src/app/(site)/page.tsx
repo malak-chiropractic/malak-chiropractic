@@ -42,25 +42,22 @@ export default function HomePage() {
               </ButtonLink>
             </div>
             <dl className="rise mt-12 grid max-w-xl grid-cols-2 gap-6 border-t border-line pt-6 text-sm [animation-delay:320ms]">
-              <div>
-                <dt className="text-steel-deep">Location</dt>
-                <dd className="mt-1 font-semibold text-ink">
-                  {clinic.suburb}, Sydney
-                  <span className="block font-normal text-steel-deep">{clinic.locationNote}</span>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-steel-deep">Clinic hours</dt>
-                <dd className="mt-1 font-semibold text-ink">
-                  {openDays.map((d) => (
-                    <span key={d.day} className="flex flex-wrap items-center gap-x-2">
-                      <span aria-hidden className="h-2 w-2 rounded-full bg-butter ring-4 ring-butter/30" />
-                      {d.day}
-                      <span className="font-normal text-steel-deep">{d.note}</span>
-                    </span>
-                  ))}
-                </dd>
-              </div>
+              {getLocations().map((l) => {
+                const [days, hours] = l.days.split(", ");
+                return (
+                  <div key={l.id}>
+                    <dt className="text-steel-deep">{l.short}</dt>
+                    <dd className="mt-1 font-semibold text-ink">
+                      <span className="flex flex-wrap items-center gap-x-2">
+                        <span aria-hidden className="h-2 w-2 rounded-full bg-butter ring-4 ring-butter/30" />
+                        {days}
+                      </span>
+                      <span className="block font-normal text-steel-deep">{hours}</span>
+                      <span className="block font-normal text-steel-deep">{l.id === "panania" ? "Inside Panania Family Doctors" : "At Live Active"}</span>
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </div>
 
@@ -399,7 +396,7 @@ export default function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-burgundy">Also in the inner west</p>
               <p className="mt-2 font-semibold text-ink">Live Active, {annandale.streetAddress}, Annandale</p>
               <p className="mt-1 text-sm leading-relaxed text-[#2b2f34]">
-                Jasmine also sees patients at Live Active on {annandale.days.charAt(0).toLowerCase() + annandale.days.slice(1)}.
+                Jasmine also sees patients at Live Active: {annandale.days}.
               </p>
               <TextLink href={BOOK_PATH} className="mt-3 text-sm">
                 Compare both clinics

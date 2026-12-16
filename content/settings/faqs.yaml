@@ -90,5 +90,5 @@ items:
   question: What is your cancellation policy?
   answer: Please give at least 4 hours' notice to cancel or reschedule. A $30.00 fee applies to late cancellations and missed appointments.
 - category: booking
-  question: When is the clinic open?
-  answer: 'The clinic is open on Tuesdays, 9:00 AM – 5:00 PM.'
+  question: When can I see Jasmine?
+  answer: 'Jasmine sees patients at two clinics: Malak Chiropractic, Panania, on Tuesdays, 12:00 PM – 5:00 PM, and Live Active, Annandale, on Mondays and Thursdays, 8:00 AM – 5:00 PM. You can choose a clinic and book online from the Book online button.'

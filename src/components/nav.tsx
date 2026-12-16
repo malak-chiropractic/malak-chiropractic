@@ -2,12 +2,21 @@ import { Monogram, Words } from "./brand";
 
 export const NAV = [
   { href: "/about", label: "About" },
-  { href: "/services", label: "Our Services" },
+  { href: "/why-chiropractic", label: "Why Chiropractic" },
+  { href: "/services", label: "Services" },
+  { href: "/education/spine", label: "Know Your Spine" },
+  { href: "/fees", label: "Fees" },
   { href: "/education", label: "Patient Education" },
   { href: "/for-gps", label: "For GPs" },
-  { href: "/new-patients", label: "New Patients" },
-  { href: "/products", label: "Products" },
   { href: "/contact", label: "Contact" },
+];
+
+/** Extra links shown in the footer only. */
+export const FOOTER_EXTRA = [
+  { href: "/new-patients", label: "New Patients" },
+  { href: "/conditions", label: "Conditions" },
+  { href: "/products", label: "Products" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 

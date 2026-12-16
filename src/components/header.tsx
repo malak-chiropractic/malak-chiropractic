@@ -50,12 +50,21 @@ export function SiteHeader({ bookingUrl }: { bookingUrl: string }) {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname?.startsWith(href + "/");
+  const path = (pathname ?? "").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  // The most specific menu item wins, so "Know Your Spine" doesn't also light up "Patient Education".
+  const activeHref = NAV.map((n) => n.href)
+    .filter((h) => path === h || path.startsWith(h + "/"))
+    .sort((x, y) => y.length - x.length)[0];
+  const isActive = (href: string) => href === activeHref;
 
   return (
     <header
       className={`sticky top-0 z-50 transition-[background,box-shadow] duration-300 ${
-        scrolled || open ? "bg-paper/92 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : "bg-paper"
+        open
+          ? "bg-paper shadow-[0_1px_0_var(--color-line)]"
+          : scrolled
+            ? "bg-paper/92 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md"
+            : "bg-paper"
       }`}
       style={{ height: "var(--header-h)" }}
     >
@@ -65,19 +74,19 @@ export function SiteHeader({ bookingUrl }: { bookingUrl: string }) {
         </Link>
 
         <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`relative rounded-full px-3 py-2 text-[0.9rem] font-medium transition-colors hover:text-burgundy ${
+                  className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors hover:text-burgundy ${
                     isActive(item.href) ? "text-burgundy" : "text-ink"
                   }`}
                 >
                   {item.label}
                   {isActive(item.href) && (
-                    <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-px bg-burgundy" />
+                    <span aria-hidden className="absolute inset-x-2.5 -bottom-0.5 h-px bg-burgundy" />
                   )}
                 </Link>
               </li>
@@ -88,7 +97,7 @@ export function SiteHeader({ bookingUrl }: { bookingUrl: string }) {
         <div className="flex items-center gap-2">
           <Link
             href={bookingUrl}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-burgundy px-4 text-[0.9rem] font-semibold text-white transition-colors hover:bg-burgundy-deep sm:px-5"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-burgundy px-4 text-[0.9rem] font-semibold text-white transition-colors hover:bg-burgundy-deep sm:px-5"
           >
             Book online
           </Link>
@@ -121,8 +130,8 @@ export function SiteHeader({ bookingUrl }: { bookingUrl: string }) {
         id="mobile-menu"
         ref={menuRef}
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 overflow-y-auto bg-paper xl:hidden"
-        style={{ top: "var(--header-h)" }}
+        className="fixed inset-x-0 overflow-y-auto bg-paper xl:hidden"
+        style={{ top: "var(--header-h)", height: "calc(100dvh - var(--header-h))" }}
       >
         <nav aria-label="Mobile" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }} className="mx-auto flex min-h-full max-w-[1240px] flex-col px-5 pb-10 pt-4 sm:px-8">
           <ul className="border-t border-line">
@@ -130,7 +139,7 @@ export function SiteHeader({ bookingUrl }: { bookingUrl: string }) {
               <li key={item.href} className="border-b border-line">
                 <Link
                   href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={isActive(item.href) || (item.href === "/" && path === "/") ? "page" : undefined}
                   className="rise flex items-baseline justify-between py-4"
                   style={{ animationDelay: `${i * 35}ms` }}
                 >

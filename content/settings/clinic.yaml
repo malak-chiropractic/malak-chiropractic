@@ -15,7 +15,7 @@ hours:
     note: ''
   - day: Tuesday
     open: true
-    note: 9:00 AM – 5:00 PM
+    note: 12:00 PM – 5:00 PM
   - day: Wednesday
     open: false
     note: ''
@@ -31,7 +31,7 @@ hours:
   - day: Sunday
     open: false
     note: ''
-hoursNote: 'The clinic is open on Tuesdays only.'
+hoursNote: 'Panania is open on Tuesdays. Jasmine also sees patients at Live Active, Annandale, on Mondays and Thursdays.'
 parking: 'Free 2-hour parking across the road at Panania Family Doctors.'
 accessibility: 'The clinic is wheelchair accessible.'
 publicTransport: About a one-minute walk from Panania Station (T8 Airport & South Line).

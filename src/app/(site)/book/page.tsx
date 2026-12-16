@@ -6,7 +6,7 @@ import { MapEmbed } from "@/components/map-embed";
 export const metadata: Metadata = {
   title: "Book online",
   description:
-    "Book with Dr Jasmine Malak at Malak Chiropractic in Panania (Tuesdays) or at Live Active in Annandale (Mondays). Choose a clinic, get directions and book online.",
+    "Book with Dr Jasmine Malak at Malak Chiropractic in Panania (Tuesdays) or at Live Active in Annandale (Mondays and Thursdays). Choose a clinic, get directions and book online.",
   alternates: { canonical: "/book" },
 };
 

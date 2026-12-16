@@ -2,7 +2,7 @@ import Link from "next/link";
 import { type Clinic, fullAddress, BOOK_PATH } from "@/lib/content";
 import { Inline } from "./rich";
 import { Container } from "./ui";
-import { NAV } from "./nav";
+import { NAV, FOOTER_EXTRA } from "./nav";
 import { Lockup } from "./brand";
 
 export function SiteFooter({ clinic }: { clinic: Clinic }) {
@@ -45,7 +45,7 @@ export function SiteFooter({ clinic }: { clinic: Clinic }) {
               <p className="mt-6 leading-relaxed text-white/90">
                 Also at Live Active
                 <br />
-                <span className="text-sm text-white/60">Annandale · Mondays</span>
+                <span className="text-sm text-white/60">Annandale · Mon &amp; Thu, 8:00 AM – 5:00 PM</span>
               </p>
               <Link href={BOOK_PATH} className="mt-2 inline-block text-sm text-butter underline underline-offset-4">
                 Both clinics
@@ -82,7 +82,7 @@ export function SiteFooter({ clinic }: { clinic: Clinic }) {
             <nav aria-label="Footer">
               <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Explore</h2>
               <ul className="mt-4 space-y-1.5">
-                {[...NAV, { href: "/conditions", label: "Conditions" }, { href: "/faq", label: "FAQ" }].map((n) => (
+                {[...NAV, ...FOOTER_EXTRA].map((n) => (
                   <li key={n.href}>
                     <Link href={n.href} className="text-white/90 hover:text-butter">
                       {n.label}
