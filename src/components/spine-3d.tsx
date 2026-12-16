@@ -54,10 +54,11 @@ export const REGION_BOUNDS: Record<RegionKey, [number, number]> = {
 
 const CX = 200;
 
+/* Ivory bone look: shaded gradients (defined in <defs> below) with warm outlines; the selected region glows burgundy. */
 const tones = {
-  sel: { body: "var(--color-burgundy)", stroke: "var(--color-burgundy-deep)", disc: "var(--color-sky-deep)", post: "#a5566e" },
-  hov: { body: "#c9ced3", stroke: "var(--color-steel)", disc: "var(--color-sky)", post: "#d6dade" },
-  off: { body: "#ffffff", stroke: "#9aa3aa", disc: "#e8f2f8", post: "#f1f3f4" },
+  sel: { body: "url(#spBoneSel)", stroke: "#5e2236", disc: "#e9c7d0", post: "#a85a70" },
+  hov: { body: "url(#spBoneHov)", stroke: "#8f7d63", disc: "#d7e4ea", post: "#e3d6bf" },
+  off: { body: "url(#spBone)", stroke: "#a8977c", disc: "#dfe8ec", post: "#ece2d0" },
 };
 
 /** Rotate a point about the x axis through a pivot (used for ilium AS/PI motion). */
@@ -182,7 +183,7 @@ export function Spine3D({
                 key={`${k}${i}r${side}`}
                 points={pts.join(" ")}
                 fill="none"
-                stroke={(highlight ? highlight.includes("thoracic") : selected === "thoracic") ? "var(--color-sky-deep)" : "#dfe3e6"}
+                stroke={(highlight ? highlight.includes("thoracic") : selected === "thoracic") ? "#b97a8c" : "#e4d9c6"}
                 strokeWidth="1.3"
                 style={{ transition: "stroke .4s" }}
               />
@@ -254,8 +255,8 @@ export function Spine3D({
           <polygon
             key={`ilium${side}`}
             points={proj.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}
-            fill={moving ? "color-mix(in srgb, var(--color-burgundy) 22%, white)" : sel ? "color-mix(in srgb, var(--color-sky) 75%, white)" : "#f2f4f5"}
-            stroke={moving ? "var(--color-burgundy)" : sel ? "var(--color-sky-deep)" : "#d5dadd"}
+            fill={moving ? "url(#spBoneSel)" : sel ? "url(#spBoneTint)" : "url(#spBone)"}
+            stroke={moving ? "#5e2236" : sel ? "#9c5a6c" : "#b8a88e"}
             strokeWidth="1.3"
             strokeLinejoin="round"
             style={{ transition: "fill .4s, stroke .4s" }}
@@ -271,12 +272,12 @@ export function Spine3D({
       }
       // femoral head
       const fh = P(rotX([side * 84, S + 84, zs - 58], pivot, side === 1 ? motionAngle : 0));
-      items.push({ d: fh.d - 50, el: <circle key={`fh${side}`} cx={fh.x} cy={fh.y + 6} r="13" fill="#fff" stroke={sel ? "var(--color-steel)" : "#d3d8dc"} strokeWidth="1.2" /> });
+      items.push({ d: fh.d - 50, el: <circle key={`fh${side}`} cx={fh.x} cy={fh.y + 6} r="13" fill="url(#spBall)" stroke={sel ? "#9c5a6c" : "#b8a88e"} strokeWidth="1.2" /> });
     }
     // pubic symphysis link
     const pl = P([-14, S + 112, zs - 96]);
     const pr = P([14, S + 112, zs - 96]);
-    items.push({ d: pl.d - 60, el: <line key="pubis" x1={pl.x} y1={pl.y} x2={pr.x} y2={pr.y} stroke={sel ? "var(--color-sky-deep)" : "#d5dadd"} strokeWidth="6" strokeLinecap="round" /> });
+    items.push({ d: pl.d - 60, el: <line key="pubis" x1={pl.x} y1={pl.y} x2={pr.x} y2={pr.y} stroke={sel ? "#c48d9c" : "#e2d6c1"} strokeWidth="6" strokeLinecap="round" /> });
   }
 
   items.sort((a, b) => a.d - b.d);
@@ -285,7 +286,40 @@ export function Spine3D({
 
   return (
     <svg viewBox="0 0 460 800" className="h-full w-full touch-none select-none" aria-hidden focusable="false">
-      {items.map((it) => it.el)}
+      <defs>
+        <linearGradient id="spBone" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#e9dfcc" />
+          <stop offset="0.32" stopColor="#fbf7ef" />
+          <stop offset="0.7" stopColor="#ece2cf" />
+          <stop offset="1" stopColor="#cfc0a5" />
+        </linearGradient>
+        <linearGradient id="spBoneHov" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#e2d4bb" />
+          <stop offset="0.32" stopColor="#f6eedf" />
+          <stop offset="0.7" stopColor="#e3d5bd" />
+          <stop offset="1" stopColor="#c4b293" />
+        </linearGradient>
+        <linearGradient id="spBoneSel" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#8f3a54" />
+          <stop offset="0.32" stopColor="#b96a80" />
+          <stop offset="0.7" stopColor="#8a3550" />
+          <stop offset="1" stopColor="#5e2236" />
+        </linearGradient>
+        <linearGradient id="spBoneTint" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#ecd4d8" />
+          <stop offset="0.4" stopColor="#f8eeee" />
+          <stop offset="1" stopColor="#dbb9c1" />
+        </linearGradient>
+        <radialGradient id="spBall" cx="0.38" cy="0.35" r="0.75">
+          <stop offset="0" stopColor="#fffcf6" />
+          <stop offset="0.6" stopColor="#ece2cf" />
+          <stop offset="1" stopColor="#cdbd9f" />
+        </radialGradient>
+        <filter id="spShade" x="-20%" y="-10%" width="140%" height="120%">
+          <feDropShadow dx="3" dy="5" stdDeviation="4" floodColor="#17191c" floodOpacity="0.14" />
+        </filter>
+      </defs>
+      <g filter="url(#spShade)">{items.map((it) => it.el)}</g>
       {children}
       {!bare && (<>
 
