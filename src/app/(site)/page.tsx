@@ -76,10 +76,10 @@ export default function HomePage() {
               {/* What we're about — small notes placed around the mark */}
               <ul className="absolute inset-0 hidden text-ink sm:block" aria-label="What we're about">
                 {[
-                  { pos: "left-5 top-6", k: "Listen first", v: "Your story, in your own words", d: 500 },
-                  { pos: "right-5 top-[18%]", k: "Hands-on", v: "Diversified · Thompson · Dry needling", d: 650 },
-                  { pos: "right-5 bottom-[22%]", k: "Move better", v: "Pilates-based core activation", d: 800 },
-                  { pos: "left-5 bottom-6", k: "Team care", v: "Alongside your GP at Panania Family Doctors", d: 950 },
+                  { pos: "left-5 top-6", k: "Unhurried", v: "Time to listen, never rushed", d: 500 },
+                  { pos: "right-5 top-[18%]", k: "Individual", v: "Care shaped around you", d: 650 },
+                  { pos: "right-5 bottom-[22%]", k: "Considered", v: "Every step explained", d: 800 },
+                  { pos: "left-5 bottom-6", k: "Connected", v: "Working alongside your GP", d: 950 },
                 ].map((n) => (
                   <li
                     key={n.k}
