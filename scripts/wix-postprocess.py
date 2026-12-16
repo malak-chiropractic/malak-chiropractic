@@ -26,4 +26,5 @@ for d, _, fs in os.walk(root):
                 flat = d + ".html"
                 if not os.path.exists(flat): open(flat, "w", encoding="utf-8").write(s)
         elif f == "sitemap.xml":
-            open(p, "w").write(fix(open(p).read()))
+            x = fix(open(p).read())
+            open(p, "w").write(x)
