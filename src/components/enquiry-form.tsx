@@ -45,6 +45,16 @@ export function EnquiryForm({ kind = "general", phone, email }: { kind?: Kind; p
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    if (process.env.NEXT_PUBLIC_STATIC_SITE === "1") {
+      // Static hosting has no server to send mail, so hand the message to the visitor's email app.
+      const subject = kind === "gp" ? `GP enquiry from ${d.name}${d.practice ? `, ${d.practice}` : ""}` : `Website enquiry from ${d.name}`;
+      const lines = Object.entries(d)
+        .filter(([k, v]) => v && !["ack", "website", "company_url"].includes(k))
+        .map(([k, v]) => (k === "message" ? `\n${v}` : `${k[0].toUpperCase()}${k.slice(1)}: ${v}`));
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      setState("sent");
+      return;
+    }
     setState("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -73,8 +83,8 @@ export function EnquiryForm({ kind = "general", phone, email }: { kind?: Kind; p
   if (state === "sent") {
     return (
       <div role="status" className="rounded-[22px] bg-white p-8 ring-1 ring-line">
-        <p className="font-display text-2xl text-ink">Thank you — your message is on its way.</p>
-        <p className="mt-2 leading-relaxed text-steel-deep">We&apos;ll reply as soon as we can, usually within two business days. If it&apos;s about an appointment, the quickest option is to book online.</p>
+        <p className="font-display text-2xl text-ink">{process.env.NEXT_PUBLIC_STATIC_SITE === "1" ? "Your email app should now open with your message ready to send." : "Thank you — your message is on its way."}</p>
+        <p className="mt-2 leading-relaxed text-steel-deep">{process.env.NEXT_PUBLIC_STATIC_SITE === "1" && <>If it didn&apos;t open, email us at <a className="font-semibold text-burgundy underline" href={`mailto:${email}`}>{email}</a> or call {phone}. </>}We&apos;ll reply as soon as we can, usually within two business days. If it&apos;s about an appointment, the quickest option is to book online.</p>
         <button type="button" onClick={() => setState("idle")} className="mt-5 text-sm font-semibold text-burgundy underline underline-offset-4">
           Send another message
         </button>

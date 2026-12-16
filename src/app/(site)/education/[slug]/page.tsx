@@ -10,7 +10,9 @@ import { JsonLd } from "@/components/json-ld";
 import { BookingBand } from "@/components/booking-band";
 
 export function generateStaticParams() {
-  return getArticles().map((a) => ({ slug: a.slug }));
+  const slugs = getArticles().map((a) => ({ slug: a.slug }));
+  // A static export needs at least one path; until an article is approved, this one renders the 404 page.
+  return slugs.length ? slugs : [{ slug: "coming-soon" }];
 }
 export const dynamicParams = false;
 
