@@ -1,3 +1,4 @@
+import re
 """Make a Next static export work on Wix hosting, which serves exact file paths only.
 Writes each folder/index.html also as folder.html, points internal links at the .html files,
 and adds a click handler so in-app navigation loads those files directly."""
@@ -26,5 +27,5 @@ for d, _, fs in os.walk(root):
                 flat = d + ".html"
                 if not os.path.exists(flat): open(flat, "w", encoding="utf-8").write(s)
         elif f == "sitemap.xml":
-            x = fix(open(p).read())
+            x = re.sub(r"(<loc>https?://[^<]+?/[^/<.]+)</loc>", r"\1.html</loc>", fix(open(p).read()))
             open(p, "w").write(x)
