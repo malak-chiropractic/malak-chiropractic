@@ -6,7 +6,7 @@ import { BookingBand } from "@/components/booking-band";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Malak Chiropractic's philosophy and clinical approach, and Dr Jasmine Malak's background. Conservative, individualised musculoskeletal care in Panania.",
+  description: "Malak Chiropractic's philosophy and clinical approach, and Dr Jasmine Malak's background. Conservative, individualised musculoskeletal care in Panania and Annandale.",
   alternates: { canonical: "/about" },
 };
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero eyebrow="About Malak Chiropractic" title={<>Thoughtful care, close to home.</>} intro={<p>A small, considered practice within Panania Family Doctors, focused on helping people move, work and live more comfortably.</p>} />
+      <PageHero eyebrow="About Malak Chiropractic" title={<>Care that takes its time.</>} intro={<p>Unhurried, individual chiropractic care with Dr Jasmine Malak, in Panania at Panania Family Doctors and in Annandale at Live Active. Every visit is planned around you, so you can move, work and live more comfortably.</p>} />
 
       <section className="bg-white py-20 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-12">
