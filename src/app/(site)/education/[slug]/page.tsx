@@ -93,7 +93,24 @@ export default async function ArticlePage({ params }: PageProps<"/education/[slu
         </header>
         <div className="bg-paper py-14 sm:py-20">
           <Container className="grid gap-12 lg:grid-cols-12">
-            <div className="prose-malak lg:col-span-7 lg:col-start-2">{content}</div>
+            <div className="lg:col-span-7 lg:col-start-2">
+              <div className="prose-malak">{content}</div>
+              <a
+                href={clinic.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-12 flex items-center justify-between gap-6 rounded-[22px] bg-burgundy px-7 py-6 text-white transition-colors hover:bg-[#62243a]"
+              >
+                <span>
+                  <span className="font-display block text-2xl leading-tight">Sounds like you?</span>
+                  <span className="mt-1 block text-sm text-white/80">Book a consultation online and we&apos;ll work out a plan together.</span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-burgundy">
+                  Book online<span aria-hidden="true">→</span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </span>
+              </a>
+            </div>
             <aside className="lg:col-span-3 lg:col-start-10">
               <div className="space-y-4 lg:sticky lg:top-28">
                 <div className="rounded-[22px] bg-ink p-6 text-white">
