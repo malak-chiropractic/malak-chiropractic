@@ -223,6 +223,26 @@ export function categoryLabel(key: string) {
 /* ───────────── Loaders ───────────── */
 
 export const getClinic = () => readYaml<Clinic>("settings/clinic.yaml");
+
+export type Location = {
+  id: string;
+  name: string;
+  short: string;
+  streetAddress: string;
+  suburb: string;
+  state: string;
+  postcode: string;
+  note: string;
+  days: string;
+  summary: string;
+  details: string[];
+  bookingUrl: string;
+  bookingLabel: string;
+};
+export const getLocations = () => readYaml<{ locations: Location[] }>("settings/locations.yaml").locations;
+export const locationAddress = (l: Location) => `${l.streetAddress}, ${l.suburb} ${l.state} ${l.postcode}`;
+/** Every "Book online" button goes to the page where visitors choose a clinic. */
+export const BOOK_PATH = "/book";
 export const getPricing = () => readYaml<Pricing>("settings/pricing.yaml");
 export const getHome = () => readYaml<Home>("settings/home.yaml");
 export const getFaqLibrary = () => readYaml<FaqLibrary>("settings/faqs.yaml");

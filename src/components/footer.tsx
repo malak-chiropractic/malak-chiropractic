@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { type Clinic, fullAddress } from "@/lib/content";
+import { type Clinic, fullAddress, BOOK_PATH } from "@/lib/content";
 import { Inline } from "./rich";
 import { Container } from "./ui";
 import { NAV } from "./nav";
@@ -16,14 +16,12 @@ export function SiteFooter({ clinic }: { clinic: Clinic }) {
             <p className="font-display mt-8 max-w-sm text-display-sm leading-tight text-white">
               Considered care for the way you move.
             </p>
-            <a
-              href={clinic.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={BOOK_PATH}
               className="mt-8 inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold text-ink transition-colors hover:bg-butter"
             >
-              Book online<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+              Book online
+            </Link>
           </div>
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-7">
@@ -44,6 +42,14 @@ export function SiteFooter({ clinic }: { clinic: Clinic }) {
               >
                 Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
               </a>
+              <p className="mt-6 leading-relaxed text-white/90">
+                Also at Live Active
+                <br />
+                <span className="text-sm text-white/60">Annandale · Mondays</span>
+              </p>
+              <Link href={BOOK_PATH} className="mt-2 inline-block text-sm text-butter underline underline-offset-4">
+                Both clinics
+              </Link>
             </div>
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Hours</h2>

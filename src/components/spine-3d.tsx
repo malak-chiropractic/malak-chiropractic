@@ -213,13 +213,22 @@ export function Spine3D({
       const y = SACRUM_START + ((SACRUM_END - SACRUM_START) * f) / 10;
       const z = zAt(y);
       const thick = 20 - 11 * (f / 10);
-      const lat = 40 - 30 * (f / 10);
+      const lat = 44 - 34 * Math.pow(f / 10, 0.8);
       const hw = Math.sqrt((thick * c) ** 2 + (lat * s) ** 2);
       const p = P([0, y, z]);
       L.push(`${(p.x - hw).toFixed(1)},${y.toFixed(1)}`);
       R.unshift(`${(p.x + hw).toFixed(1)},${y.toFixed(1)}`);
     }
     items.push({ d: P([0, SACRUM_START + 40, zAt(SACRUM_START + 40)]).d, el: <polygon key="sacrum" points={[...L, ...R].join(" ")} fill={t.body} stroke={t.stroke} strokeWidth="1" style={{ transition: "fill .4s" }} /> });
+    // sacral foramina (four pairs), foreshortened as the model turns
+    [0, 1, 2, 3].forEach((n) => {
+      const y = SACRUM_START + 20 + n * 19;
+      for (const side of [-1, 1]) {
+        const p = P([side * (15 - n * 2), y, zAt(y)]);
+        const rx = Math.abs(s) * (3.6 - n * 0.5);
+        if (rx > 0.6) items.push({ d: p.d + 0.5, el: <ellipse key={`sf${n}${side}`} cx={p.x} cy={y} rx={rx} ry={3.4 - n * 0.4} fill={t === tones.sel ? "#4e1a2c" : "#b9a888"} opacity="0.75" /> });
+      }
+    });
     [0, 1, 2].forEach((n) => {
       const y = SACRUM_END + 9 + n * 10;
       const p = P([0, y, zAt(y)]);
@@ -227,57 +236,141 @@ export function Spine3D({
     });
   }
 
-  /* Pelvis: two ilia, pubis and femoral heads. The right ilium shows AS / PI motion. */
+  /* Pelvis: anatomically shaped hip bones (ilium, ischium, pubis with obturator foramen and
+     acetabulum) and proximal femurs. Landmarks are modelled in 3D for the patient's right side and
+     mirrored for the left. The right hip bone shows AS / PI rotation about the sacroiliac joint. */
   {
     const S = SACRUM_START;
     const zs = zAt(S + 30);
     const sel = highlight ? highlight.includes("pelvis") : selected === "pelvis";
     const motionAngle = motion === "AS" ? -0.22 : motion === "PI" ? 0.22 : 0; // exaggerated for visibility
+    const ring = (cx: number, cy: number, cz: number, rx: number, ry: number, n: number, tiltZ: number): V3[] =>
+      Array.from({ length: n }, (_, i) => {
+        const t = (i / n) * Math.PI * 2;
+        const dx = rx * Math.cos(t);
+        return [cx + dx, cy + ry * Math.sin(t), cz + dx * tiltZ];
+      });
+    // Hip bone outline, patient's right (+x): PSIS → iliac crest → ASIS → AIIS → superior pubic ramus →
+    // symphysis → inferior pubic and ischial rami → ischial tuberosity → ischial spine → greater sciatic notch.
+    const OUTLINE: V3[] = [
+      [32, S - 4, zs + 24], // PSIS
+      [44, S - 20, zs + 24],
+      [62, S - 34, zs + 18],
+      [84, S - 42, zs + 6], // highest point of the iliac crest
+      [102, S - 41, zs - 10],
+      [114, S - 34, zs - 26], // iliac tubercle
+      [116, S - 22, zs - 44],
+      [108, S - 6, zs - 70], // ASIS
+      [100, S + 4, zs - 70],
+      [99, S + 18, zs - 76], // AIIS
+      [92, S + 36, zs - 74],
+      [80, S + 58, zs - 84], // iliopubic eminence
+      [56, S + 74, zs - 96],
+      [30, S + 88, zs - 102], // pubic tubercle
+      [10, S + 94, zs - 102], // symphysis (top)
+      [9, S + 118, zs - 96], // symphysis (bottom)
+      [20, S + 132, zs - 84],
+      [36, S + 144, zs - 64], // inferior pubic / ischial ramus
+      [52, S + 150, zs - 40],
+      [64, S + 146, zs - 22], // ischial tuberosity
+      [68, S + 130, zs - 10],
+      [62, S + 112, zs - 4], // lesser sciatic notch
+      [58, S + 96, zs + 2], // ischial spine
+      [54, S + 78, zs + 4],
+      [48, S + 52, zs + 12], // greater sciatic notch
+      [42, S + 30, zs + 20],
+      [38, S + 14, zs + 24], // PIIS
+    ];
+    const OBTURATOR = ring(42, S + 118, zs - 66, 12, 19, 14, -0.9); // obturator foramen
+    const FOSSA: V3[] = [ // shallow iliac fossa on the inner wing
+      [52, S - 10, zs + 10], [74, S - 26, zs - 2], [96, S - 26, zs - 22], [102, S - 10, zs - 50],
+      [92, S + 14, zs - 62], [74, S + 34, zs - 60], [56, S + 30, zs - 30],
+    ];
+    const ACET: V3 = [84, S + 80, zs - 52]; // acetabulum centre
+    // The acetabulum faces outwards and forwards: a circle in the plane whose normal is (0.77, 0, −0.64).
+    const cup = (cx: number, cy: number, cz: number, r: number, ry: number, n: number): V3[] =>
+      Array.from({ length: n }, (_, i) => {
+        const t = (i / n) * Math.PI * 2;
+        return [cx + r * Math.cos(t) * 0.64, cy + ry * Math.sin(t), cz + r * Math.cos(t) * 0.77];
+      });
+    const ACET_RIM = cup(ACET[0] + 2, ACET[1], ACET[2], 21, 20, 18);
+    const ACET_CUP = cup(ACET[0] - 1, ACET[1] + 2, ACET[2] + 2, 13, 12, 14);
+    // Proximal femur in the frontal plane: head, neck, greater trochanter, upper shaft.
+    const FEMUR: V3[] = [ // head–neck–trochanters; the shaft is drawn separately with real thickness
+      [ACET[0] + 4, ACET[1] - 10, ACET[2]],
+      [108, S + 82, ACET[2] + 2], // neck (upper)
+      [122, S + 76, ACET[2] + 6], // greater trochanter tip
+      [128, S + 92, ACET[2] + 6],
+      [124, S + 122, ACET[2] + 4],
+      [100, S + 126, ACET[2]],
+      [96, S + 112, ACET[2] - 2], // lesser trochanter
+      [100, S + 104, ACET[2] - 2],
+      [ACET[0] + 6, ACET[1] + 12, ACET[2]], // neck (lower)
+    ];
+    const SHAFT_TOP: V3 = [112, S + 104, ACET[2] + 2];
+    const SHAFT_BOT: V3 = [110, S + 198, ACET[2]];
+    const pts = (arr: V3[], f: (p: V3) => V3) => arr.map((p) => P(f(p)));
+    const path = (proj: { x: number; y: number }[]) => "M" + proj.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("L") + "Z";
+    const boneFill = (moving: boolean) => (moving ? "url(#spBoneSel)" : sel ? "url(#spBoneTint)" : "url(#spBone)");
+    const boneStroke = (moving: boolean) => (moving ? "#5e2236" : sel ? "#9c5a6c" : "#a8977c");
+
     for (const side of [-1, 1]) {
       const pivot: V3 = [side * 32, S + 30, zs + 4]; // sacroiliac joint
-      const raw: V3[] = [
-        [side * 34, S - 6, zs + 26], // PSIS
-        [side * 78, S - 34, zs + 10],
-        [side * 112, S - 30, zs - 26], // iliac crest
-        [side * 104, S - 2, zs - 76], // ASIS
-        [side * 92, S + 40, zs - 72],
-        [side * 84, S + 84, zs - 58], // acetabulum region
-        [side * 58, S + 132, zs - 14], // ischial tuberosity
-        [side * 38, S + 78, zs + 14],
-      ];
-      const pts3 = side === 1 ? raw.map((p) => rotX(p, pivot, motionAngle)) : raw;
-      const proj = pts3.map(P);
-      const dAvg = proj.reduce((a, p) => a + p.d, 0) / proj.length;
       const moving = side === 1 && motion !== "neutral";
+      const tf = (p: V3): V3 => {
+        const m: V3 = [side * p[0], p[1], p[2]];
+        return side === 1 && motionAngle ? rotX(m, pivot, motionAngle) : m;
+      };
+      const outline = pts(OUTLINE, tf);
+      const hole = pts(OBTURATOR, tf);
+      const dAvg = outline.reduce((a, p) => a + p.d, 0) / outline.length;
+      const acet = P(tf(ACET));
+      // femur sits behind the hip bone in depth when seen from the other side
+      const acetMoved = tf(ACET);
+      const acetStill: V3 = [side * ACET[0], ACET[1], ACET[2]];
+      const shift = (p: V3): V3 => {
+        const m: V3 = [side * p[0], p[1], p[2]];
+        return [m[0] + acetMoved[0] - acetStill[0], m[1] + acetMoved[1] - acetStill[1], m[2] + acetMoved[2] - acetStill[2]];
+      };
+      const femur = pts(FEMUR, shift);
+      const fd = femur.reduce((a, p) => a + p.d, 0) / femur.length;
+      const st = P(shift(SHAFT_TOP));
+      const sb = P(shift(SHAFT_BOT));
+      const hw = 11 * Math.abs(s) + 10 * Math.abs(c); // round shaft: same width from any side
+      const shaft = `M${(st.x - hw).toFixed(1)},${st.y.toFixed(1)}L${(st.x + hw).toFixed(1)},${st.y.toFixed(1)}L${(sb.x + hw * 0.9).toFixed(1)},${sb.y.toFixed(1)}L${(sb.x - hw * 0.9).toFixed(1)},${sb.y.toFixed(1)}Z`;
+      items.push({
+        d: fd - 40,
+        el: (
+          <g key={`femur${side}`}>
+            <path d={shaft} fill="url(#spBone)" stroke="#a8977c" strokeWidth="1.1" strokeLinejoin="round" />
+            <path d={path(femur)} fill="url(#spBone)" stroke="#a8977c" strokeWidth="1.1" strokeLinejoin="round" />
+          </g>
+        ),
+      });
       items.push({
         d: dAvg - 60,
         el: (
-          <polygon
-            key={`ilium${side}`}
-            points={proj.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}
-            fill={moving ? "url(#spBoneSel)" : sel ? "url(#spBoneTint)" : "url(#spBone)"}
-            stroke={moving ? "#5e2236" : sel ? "#9c5a6c" : "#b8a88e"}
-            strokeWidth="1.3"
-            strokeLinejoin="round"
-            style={{ transition: "fill .4s, stroke .4s" }}
-          />
+          <g key={`coxa${side}`} style={{ transition: "opacity .3s" }}>
+            <path d={path(outline) + path(hole)} fillRule="evenodd" fill={boneFill(moving)} stroke={boneStroke(moving)} strokeWidth="1.3" strokeLinejoin="round" />
+            <path d={path(pts(FOSSA, tf))} fill={moving ? "#7a2d45" : "#cdbd9f"} opacity="0.28" />
+            <path d={path(pts(ACET_RIM, tf))} fill={moving ? "#6d2840" : "#d8cab0"} stroke={boneStroke(moving)} strokeWidth="1" opacity="0.95" />
+            <path d={path(pts(ACET_CUP, tf))} fill={moving ? "#4e1a2c" : "#b9a888"} opacity="0.7" />
+          </g>
         ),
       });
-      // landmarks: PSIS and ASIS dots on the moving side
+      // femoral head, seated in the acetabulum
+      items.push({ d: acet.d - 55, el: <circle key={`fh${side}`} cx={acet.x} cy={acet.y} r="12" fill="url(#spBall)" stroke="#a8977c" strokeWidth="1.1" /> });
       if (moving) {
-        const psis = P(pts3[0]);
-        const asis = P(pts3[3]);
-        items.push({ d: 999, el: <circle key="psis" cx={psis.x} cy={psis.y} r="3.4" fill="var(--color-burgundy)" /> });
-        items.push({ d: 999, el: <circle key="asis" cx={asis.x} cy={asis.y} r="3.4" fill="var(--color-burgundy)" /> });
+        const psis = P(tf(OUTLINE[0]));
+        const asis = P(tf(OUTLINE[7]));
+        items.push({ d: 999, el: <circle key="psis" cx={psis.x} cy={psis.y} r="3.4" fill="var(--color-burgundy)" stroke="#fff" strokeWidth="1" /> });
+        items.push({ d: 999, el: <circle key="asis" cx={asis.x} cy={asis.y} r="3.4" fill="var(--color-burgundy)" stroke="#fff" strokeWidth="1" /> });
       }
-      // femoral head
-      const fh = P(rotX([side * 84, S + 84, zs - 58], pivot, side === 1 ? motionAngle : 0));
-      items.push({ d: fh.d - 50, el: <circle key={`fh${side}`} cx={fh.x} cy={fh.y + 6} r="13" fill="url(#spBall)" stroke={sel ? "#9c5a6c" : "#b8a88e"} strokeWidth="1.2" /> });
     }
-    // pubic symphysis link
-    const pl = P([-14, S + 112, zs - 96]);
-    const pr = P([14, S + 112, zs - 96]);
-    items.push({ d: pl.d - 60, el: <line key="pubis" x1={pl.x} y1={pl.y} x2={pr.x} y2={pr.y} stroke={sel ? "#c48d9c" : "#e2d6c1"} strokeWidth="6" strokeLinecap="round" /> });
+    // pubic symphysis (fibrocartilage disc)
+    const pl = P([-9, S + 106, zs - 100]);
+    const pr = P([9, S + 106, zs - 100]);
+    items.push({ d: pl.d - 59, el: <line key="pubis" x1={pl.x} y1={pl.y - 10} x2={pr.x} y2={pr.y + 10} stroke={sel ? "#d9b3bd" : "#dfe8ec"} strokeWidth="8" strokeLinecap="round" /> });
   }
 
   items.sort((a, b) => a.d - b.d);

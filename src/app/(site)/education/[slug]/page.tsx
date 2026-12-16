@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdoc from "@markdoc/markdoc";
 import React from "react";
-import { audienceLabel, categoryLabel, formatDate, getArticle, getArticles, getClinic, renderMarkdoc, SITE_URL } from "@/lib/content";
+import { audienceLabel, categoryLabel, formatDate, getArticle, getArticles, getClinic, renderMarkdoc, SITE_URL, BOOK_PATH } from "@/lib/content";
 import { BookButton, Container, Eyebrow } from "@/components/ui";
 import { ArticleCard, ArticleCover } from "@/components/article-card";
 import { JsonLd } from "@/components/json-ld";
@@ -95,10 +95,8 @@ export default async function ArticlePage({ params }: PageProps<"/education/[slu
           <Container className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7 lg:col-start-2">
               <div className="prose-malak">{content}</div>
-              <a
-                href={clinic.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={BOOK_PATH}
                 className="group mt-12 flex items-center justify-between gap-6 rounded-[22px] bg-burgundy px-7 py-6 text-white transition-colors hover:bg-[#62243a]"
               >
                 <span>
@@ -107,16 +105,15 @@ export default async function ArticlePage({ params }: PageProps<"/education/[slu
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-burgundy">
                   Book online<span aria-hidden="true">→</span>
-                  <span className="sr-only">(opens in a new tab)</span>
                 </span>
-              </a>
+              </Link>
             </div>
             <aside className="lg:col-span-3 lg:col-start-10">
               <div className="space-y-4 lg:sticky lg:top-28">
                 <div className="rounded-[22px] bg-ink p-6 text-white">
                   <p className="font-display text-xl leading-snug">Questions about your own situation?</p>
                   <p className="mt-2 text-sm text-white/70">A consultation is the best way to get advice specific to you.</p>
-                  <BookButton url={clinic.bookingUrl} variant="light" className="mt-5" />
+                  <BookButton url={BOOK_PATH} variant="light" className="mt-5" />
                 </div>
                 <p className="text-xs leading-relaxed text-steel-deep">General information only — not a substitute for individual advice. In an emergency call 000.</p>
               </div>

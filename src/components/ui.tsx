@@ -71,7 +71,7 @@ export function BookButton({
   className?: string;
 }) {
   return (
-    <ButtonLink href={url} external variant={variant} className={className}>
+    <ButtonLink href={url} external={!url.startsWith("/")} variant={variant} className={className}>
       {label}
     </ButtonLink>
   );

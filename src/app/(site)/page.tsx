@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getArticles, getClinic, getHome, getPractitioners, getServices, fullAddress } from "@/lib/content";
+import { getArticles, getClinic, getHome, getPractitioners, getServices, fullAddress, BOOK_PATH, getLocations } from "@/lib/content";
 import { getExplorerData } from "@/lib/explorer";
 import { BookButton, ButtonLink, Container, Eyebrow, Icon, Photo, TextLink } from "@/components/ui";
 import { Inline } from "@/components/rich";
@@ -10,6 +10,7 @@ import { Figure, Monogram } from "@/components/brand";
 
 export default function HomePage() {
   const clinic = getClinic();
+  const annandale = getLocations().find((l) => l.id === "annandale")!;
   const home = getHome();
   const services = getServices();
   const jasmine = getPractitioners().find((p) => p.type === "principal");
@@ -35,7 +36,7 @@ export default function HomePage() {
             </h1>
             <p className="rise mt-8 max-w-xl text-lg leading-relaxed text-steel-deep sm:text-xl [animation-delay:160ms]">{home.heroText}</p>
             <div className="rise mt-9 flex flex-wrap items-center gap-3 [animation-delay:240ms]">
-              <BookButton url={clinic.bookingUrl} label="Book an appointment" />
+              <BookButton url={BOOK_PATH} label="Book an appointment" />
               <ButtonLink href="#approach" variant="ghost">
                 Explore our approach
               </ButtonLink>
@@ -343,7 +344,7 @@ export default function HomePage() {
         <Container className="grid gap-10 lg:grid-cols-12 [&>*]:min-w-0">
           <div className="lg:col-span-5" data-reveal>
             <Eyebrow index="07">Visit us</Eyebrow>
-            <h2 className="font-display mt-6 text-display-lg leading-[1.05] text-ink">Find us in Panania.</h2>
+            <h2 className="font-display mt-6 text-display-lg leading-[1.05] text-ink">Find us in Panania <span className="text-steel-deep">and Annandale.</span></h2>
             <div className="mt-10 space-y-6">
               <div className="flex gap-4">
                 <Icon name="pin" className="h-6 w-6 shrink-0 text-burgundy" />
@@ -394,8 +395,18 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
+            <div className="mt-8 rounded-[22px] bg-sky p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-burgundy">Also in the inner west</p>
+              <p className="mt-2 font-semibold text-ink">Live Active, {annandale.streetAddress}, Annandale</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#2b2f34]">
+                Jasmine also sees patients at Live Active on {annandale.days.charAt(0).toLowerCase() + annandale.days.slice(1)}.
+              </p>
+              <TextLink href={BOOK_PATH} className="mt-3 text-sm">
+                Compare both clinics
+              </TextLink>
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <BookButton url={clinic.bookingUrl} />
+              <BookButton url={BOOK_PATH} />
               <ButtonLink href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress(clinic))}`} external variant="ghost">
                 Directions
               </ButtonLink>

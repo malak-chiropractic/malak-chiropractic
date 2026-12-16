@@ -1,0 +1,33 @@
+locations:
+  - id: panania
+    name: Malak Chiropractic, Panania
+    short: Panania
+    streetAddress: 75 Anderson Avenue
+    suburb: Panania
+    state: NSW
+    postcode: '2213'
+    note: Inside Panania Family Doctors
+    days: Tuesdays
+    summary: Jasmine's own clinic, working alongside the GPs at Panania Family Doctors in the Canterbury-Bankstown area.
+    details:
+      - Free 2-hour parking across the road
+      - One-minute walk from Panania Station (T8)
+      - Cards and EFTPOS (no cash), with HICAPS claiming on the spot
+    bookingUrl: https://malak-chiropractic.au4.cliniko.com/bookings
+    bookingLabel: Book at Panania
+  - id: annandale
+    name: Live Active, Annandale
+    short: Annandale
+    streetAddress: Shop 3, 36–50 Taylor Street
+    suburb: Annandale
+    state: NSW
+    postcode: '2038'
+    note: Live Active, a multidisciplinary clinic
+    days: Mondays, with Thursdays added in 2027
+    summary: Jasmine runs the chiropractic service at Live Active in Sydney's inner west, a clinic that also offers physiotherapy, osteopathy and podiatry.
+    details:
+      - Cash and cards accepted
+      - Private health claims on the spot, plus Medicare (CDM), DVA and workers compensation
+      - Fees and booking are managed by Live Active
+    bookingUrl: https://liveactiveclinicpod.bookings.pracsuite.com/guest
+    bookingLabel: Book at Annandale

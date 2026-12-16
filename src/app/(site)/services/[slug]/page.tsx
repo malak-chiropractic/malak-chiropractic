@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getArticles, getClinic, getConditions, getService, getServices } from "@/lib/content";
+import { getArticles, getClinic, getConditions, getService, getServices, BOOK_PATH } from "@/lib/content";
 import { BookButton, Container, Eyebrow, Icon, TextLink } from "@/components/ui";
 import { Inline, Rich } from "@/components/rich";
 import { ArticleCard } from "@/components/article-card";
@@ -65,7 +65,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <p className="rise mt-6 max-w-2xl text-xl leading-relaxed text-steel-deep [animation-delay:160ms]">{s.summary}</p>
             </div>
             <div className="rise self-end lg:col-span-4 lg:justify-self-end [animation-delay:240ms]">
-              <BookButton url={clinic.bookingUrl} label="Book a consultation" />
+              <BookButton url={BOOK_PATH} label="Book a consultation" />
             </div>
           </div>
         </Container>

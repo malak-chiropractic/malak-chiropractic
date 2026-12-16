@@ -86,15 +86,12 @@ export function SiteHeader({ bookingUrl }: { bookingUrl: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
+          <Link
             href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-burgundy px-4 text-[0.9rem] font-semibold text-white transition-colors hover:bg-burgundy-deep sm:px-5"
           >
             Book online
-            <span className="sr-only"> (opens Cliniko booking in a new tab)</span>
-          </a>
+          </Link>
           <button
             ref={toggleRef}
             type="button"
@@ -144,16 +141,14 @@ export function SiteHeader({ bookingUrl }: { bookingUrl: string }) {
             ))}
           </ul>
           <div className="mt-8 rounded-[22px] bg-ink p-6 text-white">
-            <p className="text-sm text-white/70">Appointments</p>
+            <p className="text-sm text-white/70">Panania and Annandale</p>
             <p className="font-display mt-1 text-2xl">Book in under a minute.</p>
-            <a
+            <Link
               href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="mt-5 inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold text-ink"
             >
-              Book online<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+              Choose a clinic and book
+            </Link>
           </div>
         </nav>
       </div>

@@ -2,7 +2,7 @@ import { SiteHeader } from "@/components/header";
 import { SiteFooter } from "@/components/footer";
 import { RevealObserver } from "@/components/reveal";
 import { JsonLd } from "@/components/json-ld";
-import { getClinic, SITE_URL, fullAddress } from "@/lib/content";
+import { getClinic, SITE_URL, fullAddress, BOOK_PATH } from "@/lib/content";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   const clinic = getClinic();
@@ -46,7 +46,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader bookingUrl={clinic.bookingUrl} />
+      <SiteHeader bookingUrl={BOOK_PATH} />
       <main id="main" className="flex-1">
         {children}
       </main>

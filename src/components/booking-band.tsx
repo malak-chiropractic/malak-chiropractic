@@ -1,4 +1,4 @@
-import { getClinic } from "@/lib/content";
+import { getClinic, BOOK_PATH } from "@/lib/content";
 import { BookButton, ButtonLink, Container } from "./ui";
 
 export function BookingBand({
@@ -23,7 +23,7 @@ export function BookingBand({
               <p className="mt-3 max-w-xl text-lg text-white/75">{text}</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-              <BookButton url={clinic.bookingUrl} variant="light" />
+              <BookButton url={BOOK_PATH} variant="light" />
               <ButtonLink href="/contact" variant="ghost" className="!border-white/30 !text-white hover:!bg-white/10">
                 Contact us
               </ButtonLink>

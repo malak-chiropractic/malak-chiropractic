@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getClinic, fullAddress } from "@/lib/content";
+import { getClinic, fullAddress, BOOK_PATH, getLocations, locationAddress } from "@/lib/content";
 import { BookButton, ButtonLink, Container, Icon, PageHero } from "@/components/ui";
 import { Inline } from "@/components/rich";
 import { MapEmbed } from "@/components/map-embed";
@@ -7,16 +7,17 @@ import { EnquiryForm } from "@/components/enquiry-form";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Malak Chiropractic at 75 Anderson Avenue, Panania NSW 2213, within Panania Family Doctors. Phone, email, hours, parking and directions.",
+  description: "Contact Malak Chiropractic at 75 Anderson Avenue, Panania NSW 2213, within Panania Family Doctors, or see Dr Jasmine Malak at Live Active in Annandale. Phone, email, hours, parking and directions.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const c = getClinic();
+  const annandale = getLocations().find((l) => l.id === "annandale")!;
   return (
     <>
       <PageHero eyebrow="Contact" title="We'd love to hear from you." intro={<p>For appointments, booking online is quickest. For anything else, call, email or send us a message.</p>}>
-        <BookButton url={c.bookingUrl} />
+        <BookButton url={BOOK_PATH} />
       </PageHero>
       <section className="bg-white py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-12 [&>*]:min-w-0">
@@ -40,6 +41,15 @@ export default function ContactPage() {
               <ButtonLink href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress(c))}`} external variant="ghost">Get directions</ButtonLink>
             </div>
             <MapEmbed address={fullAddress(c)} className="h-[20rem]" />
+            <div className="rounded-[22px] bg-sky p-6" data-reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-burgundy">Also at Live Active, Annandale</p>
+              <p className="mt-2 font-semibold text-ink">{locationAddress(annandale)}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#2b2f34]">{annandale.days}. Bookings, fees and enquiries for Annandale are handled by Live Active.</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <ButtonLink href={annandale.bookingUrl} external>Book at Annandale</ButtonLink>
+                <ButtonLink href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(locationAddress(annandale))}`} external variant="ghost">Directions</ButtonLink>
+              </div>
+            </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7" data-reveal>
             <h2 className="font-display text-display-sm text-ink">Send a message</h2>

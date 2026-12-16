@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getClinic, getPricing, fullAddress, priceNow } from "@/lib/content";
+import { getClinic, getPricing, fullAddress, priceNow, BOOK_PATH } from "@/lib/content";
 import { BookButton, Container, Eyebrow, Icon, PageHero, TextLink } from "@/components/ui";
 import { Inline } from "@/components/rich";
 import { MapEmbed } from "@/components/map-embed";
@@ -22,7 +22,7 @@ export default function NewPatientsPage() {
   return (
     <>
       <PageHero eyebrow="New patients" title="Your first visit, step by step." intro={<p>Everything you need to know before you arrive — so you can spend your appointment on what matters.</p>}>
-        <BookButton url={c.bookingUrl} label="Book your first appointment" />
+        <BookButton url={BOOK_PATH} label="Book your first appointment" />
       </PageHero>
 
       <section className="bg-white py-16 sm:py-24">
@@ -121,7 +121,7 @@ export default function NewPatientsPage() {
               <div><dt className="font-semibold text-ink">Public transport</dt><dd><Inline text={c.publicTransport} /></dd></div>
             </dl>
             <div className="mt-8 flex flex-wrap gap-3">
-              <BookButton url={c.bookingUrl} />
+              <BookButton url={BOOK_PATH} />
               <TextLink href="/faq">Read the FAQs</TextLink>
             </div>
           </div>

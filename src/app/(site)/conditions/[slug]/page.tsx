@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getArticles, getClinic, getCondition, getConditions, getServices, SITE_URL } from "@/lib/content";
+import { getArticles, getClinic, getCondition, getConditions, getServices, SITE_URL, BOOK_PATH } from "@/lib/content";
 import { BookButton, Container, Eyebrow } from "@/components/ui";
 import { Rich } from "@/components/rich";
 import { ArticleCard } from "@/components/article-card";
@@ -96,7 +96,7 @@ export default async function ConditionPage({ params }: PageProps<"/conditions/[
               <div className="rounded-[22px] bg-ink p-7 text-white">
                 <p className="font-display text-2xl leading-snug">Want it assessed properly?</p>
                 <p className="mt-2 text-sm text-white/70">A consultation starts with your history and a thorough examination.</p>
-                <BookButton url={clinic.bookingUrl} variant="light" className="mt-5" />
+                <BookButton url={BOOK_PATH} variant="light" className="mt-5" />
               </div>
               {services.length > 0 && (
                 <div className="rounded-[22px] bg-paper p-7">
