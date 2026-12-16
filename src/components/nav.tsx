@@ -7,13 +7,14 @@ export const NAV = [
   { href: "/education/spine", label: "Know Your Spine" },
   { href: "/fees", label: "Fees" },
   { href: "/education", label: "Patient Education" },
-  { href: "/for-gps", label: "For GPs" },
+  { href: "/practitioners", label: "For Practitioners" },
   { href: "/contact", label: "Contact" },
 ];
 
 /** Extra links shown in the footer only. */
 export const FOOTER_EXTRA = [
   { href: "/new-patients", label: "New Patients" },
+  { href: "/for-gps", label: "For GPs" },
   { href: "/conditions", label: "Conditions" },
   { href: "/products", label: "Products" },
   { href: "/faq", label: "FAQ" },
