@@ -10,6 +10,6 @@ cd out
 find . -name "*.txt" ! -name robots.txt -delete
 rm -rf design-system file.svg globe.svg next.svg vercel.svg window.svg _not-found
 find . -type d -empty -delete
-python3 /home/claude/malak-chiropractic/scripts/wix-postprocess.py out
+python3 /home/claude/malak-chiropractic/scripts/wix-postprocess.py .
 cd .. && rm -f /home/claude/malak-chiropractic-wix.zip && (cd out && zip -qr /home/claude/malak-chiropractic-wix.zip .)
 du -sh out; find out -type f | wc -l; ls -la /home/claude/malak-chiropractic-wix.zip

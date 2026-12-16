@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getClinic, getPractitioners } from "@/lib/content";
-import { Container, Eyebrow, PageHero, Photo, TextLink } from "@/components/ui";
+import { Container, Eyebrow, PageHero, Photo } from "@/components/ui";
 import { Inline, Rich } from "@/components/rich";
 import { BookingBand } from "@/components/booking-band";
 
@@ -24,7 +24,6 @@ export default function AboutPage() {
   const clinic = getClinic();
   const people = getPractitioners();
   const jasmine = people.find((p) => p.type === "principal");
-  const locums = people.filter((p) => p.type === "locum");
 
   return (
     <>
@@ -119,38 +118,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
-
-      <section className="border-t border-line bg-paper py-20 sm:py-24">
-        <Container className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5" data-reveal>
-            <Eyebrow index="04">Continuity of care</Eyebrow>
-            <h2 className="font-display mt-6 text-display-md leading-tight text-ink">When Jasmine is away.</h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7" data-reveal>
-            <div className="prose-malak">
-              <p>
-                From time to time, Dr Andrew Tyler, a chiropractor, provides locum cover when Dr Malak is unavailable, so you can continue your care without a long gap. Your records and management plan are shared securely so that care is consistent.
-              </p>
-              <p>
-                If you&apos;d prefer to wait until Dr Malak returns, that&apos;s absolutely fine — just let us know when you book.
-              </p>
-            </div>
-            {locums.filter((l) => l.published).map((l) => (
-              <div key={l.slug} className="mt-8 rounded-2xl bg-white p-6 ring-1 ring-line">
-                <h3 className="font-semibold text-ink">{l.name}</h3>
-                <p className="text-sm text-steel-deep">{l.role}</p>
-                <Rich text={l.bio} className="mt-3 !text-[0.95rem]" />
-              </div>
-            ))}
-            <p className="mt-6 text-sm text-steel-deep">
-              <Inline text="[TO CONFIRM: Dr Tyler's qualifications, biography and permission to publish his profile]" />
-            </p>
-            <TextLink href="/contact" className="mt-6">
-              Ask about availability
-            </TextLink>
-          </div>
         </Container>
       </section>
 

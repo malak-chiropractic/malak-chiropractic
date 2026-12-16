@@ -8,7 +8,7 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Website terms"
       title="Website terms of use"
-      updated="[TO CONFIRM: date]"
+      updated="16 December 2026"
       sections={[
         { h: "General information only", p: ["Content on this website is general information about musculoskeletal health and our services. It is not a substitute for individual assessment or advice from a registered health practitioner, and it isn't intended to diagnose or treat any condition."] },
         { h: "No guarantee of outcomes", p: ["Every person is different. Treatment is provided only where clinically appropriate and with informed consent, and individual results vary."] },

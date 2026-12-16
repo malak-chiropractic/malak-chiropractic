@@ -7,6 +7,8 @@ const isStaticExport = process.env.STATIC_EXPORT === "1";
 const nextConfig: NextConfig = {
   // Classic static generation suits a content site; every page is prerendered at build time.
   cacheComponents: false,
+  // Fixed build ID so an unchanged page builds byte-identical, letting live Wix updates send only real changes.
+  generateBuildId: async () => "5YV_-Um7sy6XkbOl0rgPg",
   partialPrefetching: false,
   ...(isStaticExport
     ? { output: "export" as const, trailingSlash: true, images: { unoptimized: true } }
