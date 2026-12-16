@@ -6,6 +6,8 @@ import { Inline } from "@/components/rich";
 import { SpineExplorer } from "@/components/spine-explorer";
 import { ArticleCard } from "@/components/article-card";
 import { MapEmbed } from "@/components/map-embed";
+
+const BACKBONE_URL = "https://eepurl.com/Nn82IRRZYG";
 import { Figure, Monogram } from "@/components/brand";
 
 export default function HomePage() {
@@ -15,6 +17,15 @@ export default function HomePage() {
   const services = getServices();
   const jasmine = getPractitioners().find((p) => p.type === "principal");
   const articles = getArticles().slice(0, 3);
+  const latest = articles[0];
+  const highlights = [
+    latest
+      ? { k: "Latest article", v: latest.title, href: `/education/${latest.slug}`, tone: "bg-burgundy" }
+      : { k: "Patient education", v: "Clear, measured reading", href: "/education", tone: "bg-burgundy" },
+    { k: "The Backbone", v: "Our monthly newsletter, free", href: "#backbone", tone: "bg-butter" },
+    { k: "Know your spine", v: "Explore the 3D spine", href: "/education/spine", tone: "bg-sky-deep" },
+    { k: "Now in Annandale", v: "Mon & Thu at Live Active", href: BOOK_PATH, tone: "bg-steel" },
+  ];
   const explorer = getExplorerData();
   const openDays = clinic.hours.filter((h) => h.open);
 
@@ -22,7 +33,28 @@ export default function HomePage() {
     <>
       {/* 01 — Hero */}
       <section className="relative overflow-hidden bg-paper">
-        <Container className="grid items-end gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:pt-20 lg:pb-24">
+        <Container className="pt-5 sm:pt-6">
+          <nav aria-label="What's new" className="rise -mx-5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
+            <ul className="flex min-w-max gap-3 lg:grid lg:min-w-0 lg:grid-cols-4">
+              {highlights.map((h) => (
+                <li key={h.k}>
+                  <Link
+                    href={h.href}
+                    className="group flex h-full w-[16.5rem] items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-line transition hover:ring-burgundy/40 lg:w-auto"
+                  >
+                    <span aria-hidden className={`h-9 w-1.5 shrink-0 rounded-full ${h.tone}`} />
+                    <span className="min-w-0">
+                      <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-burgundy">{h.k}</span>
+                      <span className="block truncate text-sm font-medium text-ink">{h.v}</span>
+                    </span>
+                    <span aria-hidden className="ml-auto text-steel transition-transform group-hover:translate-x-0.5">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </Container>
+        <Container className="grid items-end gap-10 pt-8 pb-16 sm:pt-12 lg:grid-cols-12 lg:gap-8 lg:pt-14 lg:pb-24">
           <div className="lg:col-span-7">
             <Eyebrow className="rise">{home.heroEyebrow}</Eyebrow>
             <h1 className="rise font-display mt-6 text-display-xl leading-[0.98] text-ink [animation-delay:80ms]">
@@ -336,11 +368,45 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* 07b — The Backbone newsletter */}
+      <section id="backbone" className="scroll-mt-24 bg-white pt-20 sm:pt-28">
+        <Container>
+          <div className="grid overflow-hidden rounded-[28px] bg-[#eef0f2] lg:grid-cols-12" data-reveal>
+            <div className="p-8 sm:p-12 lg:col-span-7">
+              <Eyebrow index="07">The Backbone</Eyebrow>
+              <h2 className="font-display mt-6 text-display-lg leading-[1.05] text-ink">A monthly read for your body.</h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#2b2f34]">
+                On the 15th of each month, one muscle or condition explained simply: why it aches, what helps, and how chiropractic care fits in. Short enough to
+                read on your phone.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <ButtonLink href={BACKBONE_URL} external>
+                  Subscribe free
+                </ButtonLink>
+                <p className="text-sm text-steel-deep">No spam. Unsubscribe at any time.</p>
+              </div>
+            </div>
+            <div className="relative hidden min-h-[20rem] lg:col-span-5 lg:block" aria-hidden>
+              <div className="absolute left-10 top-12 w-64 rotate-[-4deg] rounded-[20px] bg-white p-5 shadow-[0_18px_40px_-20px_rgba(23,25,28,0.35)]">
+                <span className="inline-block rounded-full bg-sky px-3 py-1 text-[0.7rem] font-semibold text-ink">Muscle of the month</span>
+                <p className="font-display mt-3 text-xl leading-tight text-ink">The suboccipitals</p>
+                <p className="mt-2 text-sm leading-relaxed text-steel-deep">The small muscles behind your headache at the screen.</p>
+              </div>
+              <div className="absolute right-8 top-40 w-64 rotate-[3deg] rounded-[20px] bg-white p-5 shadow-[0_18px_40px_-20px_rgba(23,25,28,0.35)]">
+                <span className="inline-block rounded-full bg-butter px-3 py-1 text-[0.7rem] font-semibold text-ink">Condition explained</span>
+                <p className="font-display mt-3 text-xl leading-tight text-ink">Tennis elbow</p>
+                <p className="mt-2 text-sm leading-relaxed text-steel-deep">Why your forearm aches, and what actually helps.</p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* 08 — Location and booking */}
       <section className="bg-white py-20 sm:py-28">
         <Container className="grid gap-10 lg:grid-cols-12 [&>*]:min-w-0">
           <div className="lg:col-span-5" data-reveal>
-            <Eyebrow index="07">Visit us</Eyebrow>
+            <Eyebrow index="08">Visit us</Eyebrow>
             <h2 className="font-display mt-6 text-display-lg leading-[1.05] text-ink">Find us in Panania <span className="text-steel-deep">and Annandale.</span></h2>
             <div className="mt-10 space-y-6">
               <div className="flex gap-4">
