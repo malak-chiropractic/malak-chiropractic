@@ -1,0 +1,15 @@
+# The Backbone newsletter archive. Newest first. Add one entry after each issue is sent.
+issues:
+  - date: 2026-12-04
+    label: Christmas edition
+    title: Can't afford a sore back this Christmas?
+    summary: Four easy habits for the holiday rush, and new Macquarie University research on why a daily 30-minute walk helps keep back pain away.
+    topics: [Holiday back care, Walking research]
+    url: https://mailchi.mp/6357274c4d58/your-chiropractic-new-york-times-13359813
+  - date: 2026-12-02
+    label: Issue 1
+    title: That sharp twinge when you bend down?
+    summary: Meet your QL, the deep lower back muscle behind that one-sided ache, plus a 30-second standing side stretch to try tonight.
+    topics: [Muscle of the month, Lower back]
+    url: https://mailchi.mp/3a88e3fdb5ad/your-chiropractic-new-york-times
+next: The suboccipitals, the tiny muscles behind tension headaches.

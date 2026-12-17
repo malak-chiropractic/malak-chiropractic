@@ -16,6 +16,7 @@ export const FOOTER_EXTRA = [
   { href: "/new-patients", label: "New Patients" },
   { href: "/for-gps", label: "For GPs" },
   { href: "/conditions", label: "Conditions" },
+  { href: "/the-backbone", label: "The Backbone" },
   { href: "/products", label: "Products" },
   { href: "/faq", label: "FAQ" },
 ];

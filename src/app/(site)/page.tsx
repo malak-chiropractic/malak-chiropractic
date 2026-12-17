@@ -7,7 +7,7 @@ import { SpineExplorer } from "@/components/spine-explorer";
 import { ArticleCard } from "@/components/article-card";
 import { MapEmbed } from "@/components/map-embed";
 
-const BACKBONE_URL = "https://eepurl.com/Nn82IRRZYG";
+const BACKBONE_URL = "https://eepurl.com/Nn82IRRZYG"; // keep in sync with BACKBONE_SIGNUP
 import { Figure, Monogram } from "@/components/brand";
 
 export default function HomePage() {
@@ -383,7 +383,7 @@ export default function HomePage() {
                 <ButtonLink href={BACKBONE_URL} external>
                   Subscribe free
                 </ButtonLink>
-                <p className="text-sm text-steel-deep">No spam. Unsubscribe at any time.</p>
+                <TextLink href="/the-backbone">Read past issues</TextLink>
               </div>
             </div>
             <div className="relative hidden min-h-[20rem] lg:col-span-5 lg:block" aria-hidden>

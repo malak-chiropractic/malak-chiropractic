@@ -241,6 +241,9 @@ export type Location = {
 };
 export const getLocations = () => readYaml<{ locations: Location[] }>("settings/locations.yaml").locations;
 export const locationAddress = (l: Location) => `${l.streetAddress}, ${l.suburb} ${l.state} ${l.postcode}`;
+export type BackboneIssue = { date: string; label: string; title: string; summary: string; topics: string[]; url: string };
+export const getBackbone = () => readYaml<{ issues: BackboneIssue[]; next?: string }>("settings/backbone.yaml");
+export const BACKBONE_SIGNUP = "https://eepurl.com/Nn82IRRZYG";
 /** Every "Book online" button goes to the page where visitors choose a clinic. */
 export const BOOK_PATH = "/book";
 export const getPricing = () => readYaml<Pricing>("settings/pricing.yaml");
